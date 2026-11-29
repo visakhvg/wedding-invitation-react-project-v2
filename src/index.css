@@ -16,7 +16,7 @@
 }
 
 .gallery-eyebrow {
-  color: #a77b45;
+  color: #718DA1;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
@@ -27,6 +27,7 @@
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 400;
   margin: 10px 0;
+  color: #405F75;
 }
 
 /* Gallery image layout */
@@ -379,4 +380,18 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .gallery-item img { transition: none; }
+}
+
+#celebrations .event-card h3 {
+  color: #304F68;
+  font-weight: 600;
+}
+
+#celebrations .event-card p {
+  color: #526B7D;
+}
+
+#celebrations .event-card .venue-name {
+  color: #304F68;
+  font-weight: 600;
 }

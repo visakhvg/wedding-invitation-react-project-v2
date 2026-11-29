@@ -124,5 +124,5 @@ export const invitation = {
     heading: "Will you be joining us?",
     deadline: "Kindly let us know if you can celebrate with us.",
   },
-  music: { file: "/assets/naanPizhaiFlute.mp3", credit: "" },
+  music: { file: "/assets/iNeedYou.mp3.mpeg", credit: "I Need You, BTS" },
 } as const;

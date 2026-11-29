@@ -1,18 +1,3 @@
-:root {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  color: #4a292c;
-  background: #fbf3e9;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  --wine: #6f2738;
-  --rose: #b66f78;
-  --gold: #b89558;
-  --cream: #fbf3e9;
-  --ink: #4a292c;
-  --muted: #806b67;
-  --line: rgba(111, 39, 56, 0.18);
-}
 
 * {
   box-sizing: border-box;
@@ -26,14 +11,15 @@ html {
    HANDMADE IVORY PAPER BACKGROUND
 ========================================= */
 
+/* Dusty blue watercolor background */
+
 body {
   margin: 0;
-  background-color: #260006;
+  background-color: #E5EDF0;
   position: relative;
   isolation: isolate;
 }
 
-/* Full-page background */
 body::before {
   content: "";
   position: fixed;
@@ -41,11 +27,19 @@ body::before {
   z-index: -1;
   pointer-events: none;
 
-  background-color: #260006;
-  background-image: url("/assets/whitebg.jpeg");
+  background-color: #E5EDF0;
+  background-image: url("/assets/blueBG.jpeg");
   background-size: auto 100%;
-  background-position: center center;
+  background-position: center;
   background-repeat: repeat-x;
+}
+
+@media (max-width: 768px) {
+  body::before {
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
 }
 
 /* Mobile background */
@@ -145,8 +139,9 @@ select {
   filter: drop-shadow(0 22px 30px rgba(87, 41, 46, 0.14));
 }
 
+
 /* =========================================
-   ENVELOPE - TEXTURED BLUSH PAPER
+   ENVELOPE - DUSTY BLUE PAPER THEME
 ========================================= */
 
 .envelope {
@@ -154,7 +149,7 @@ select {
   width: min(82vw, 510px);
   aspect-ratio: 1.48;
   perspective: 1200px;
-  filter: drop-shadow(0 24px 35px rgba(87, 41, 46, 0.18));
+  filter: drop-shadow(0 24px 35px rgba(48, 79, 104, 0.18));
 }
 
 /* Back of the envelope */
@@ -162,25 +157,25 @@ select {
   position: absolute;
   inset: 0;
 
-  background-color: #dcb6a7;
+  background-color: #C6D8E2;
   background-image:
     linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.35),
       transparent 45%,
-      rgba(116, 63, 56, 0.08)
+      rgba(67, 100, 123, 0.09)
     ),
     repeating-linear-gradient(
       45deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.045) 1px,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 1px,
       transparent 1px,
       transparent 4px
     );
 
-  border: 1px solid #cba28f;
+  border: 1px solid #AFC5D1;
   border-radius: 4px;
-  box-shadow: inset 0 0 35px rgba(115, 66, 56, 0.08);
+  box-shadow: inset 0 0 35px rgba(64, 93, 115, 0.08);
 }
 
 /* Front folded paper */
@@ -189,17 +184,17 @@ select {
   z-index: 3;
   inset: 0;
 
-  background-color: #d9afa1;
+  background-color: #B8CEDA;
   background-image:
     linear-gradient(
       145deg,
-      rgba(255, 245, 233, 0.38),
-      rgba(191, 130, 117, 0.12)
+      rgba(255, 255, 255, 0.4),
+      rgba(105, 140, 160, 0.12)
     ),
     repeating-linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 1px,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
       transparent 1px,
       transparent 4px
     );
@@ -214,17 +209,17 @@ select {
   z-index: 4;
   inset: 0;
 
-  background-color: #e6c6b7;
+  background-color: #DCE7EC;
   background-image:
     linear-gradient(
       145deg,
-      rgba(255, 250, 242, 0.55),
-      rgba(192, 137, 125, 0.12)
+      rgba(255, 255, 255, 0.65),
+      rgba(145, 170, 185, 0.14)
     ),
     repeating-linear-gradient(
       45deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.045) 1px,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
       transparent 1px,
       transparent 4px
     );
@@ -235,6 +230,7 @@ select {
   backface-visibility: hidden;
 }
 
+/* Invitation card inside envelope */
 .envelope-card {
   position: absolute;
   z-index: 1;
@@ -244,24 +240,29 @@ select {
   height: 91%;
   padding: clamp(18px, 4vw, 40px) 16px 20px;
   text-align: center;
-  background: #fffaf2;
-  border: 1px solid #d8bd8a;
+
+  background: #F7FAFC;
+  border: 1px solid #C1D1D9;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   transition: transform 1.4s cubic-bezier(0.2, 0.75, 0.2, 1);
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.18) inset;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.3) inset;
 }
 
+/* Names on invitation card */
 .envelope-card h1 {
   font-family: "Alex Brush", cursive;
   font-weight: 400;
   font-size: clamp(2.2rem, 7vw, 4.4rem);
   line-height: 1.1;
-  color: var(--wine);
+  color: #304F68;
   margin: 8px 0;
 }
+
 
 .eyebrow {
   font-size: 0.82rem;
@@ -285,22 +286,56 @@ select {
   margin: 8px 0;
 }
 
+/* =========================================
+   DUSTY BLUE HEART WAX SEAL
+========================================= */
+
 .wax-seal {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
+
   left: 50%;
-  top: 51%;
+  top: 58%;
   transform: translate(-50%, -50%);
-  width: clamp(56px, 12vw, 74px);
-  height: clamp(56px, 12vw, 74px);
-  border: 3px double #e8cb8e;
+
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #9b4654, #692438);
-  color: #f8e6ba;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #587A91;
+  color: #F7FAFC;
+
+  border: 2px solid #B99D70;
+
   font-family: Georgia, serif;
-  font-size: 1rem;
-  box-shadow: 0 4px 10px #78404b66;
+  font-size: 25px;
+  line-height: 1;
+
   cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(48, 79, 104, 0.28),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.12);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.wax-seal:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    0 6px 16px rgba(48, 79, 104, 0.32),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
+
+.wax-seal:disabled {
+  cursor: default;
 }
 
 .gate-hint {
@@ -375,6 +410,17 @@ select {
   white-space: nowrap;
 }
 
+/* ================================
+   DUSTY BLUE NAVIGATION
+================================ */
+
+.topbar {
+  background: rgba(226, 235, 240, 0.96);
+  border-bottom: 1px solid rgba(64, 93, 115, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 .topbar nav {
   display: flex;
   gap: clamp(12px, 2vw, 28px);
@@ -382,14 +428,17 @@ select {
   justify-content: flex-end;
 }
 
-.topbar nav a {
+.topbar nav a,
+.invitation .topbar nav a {
   text-decoration: none;
   font-size: 1rem;
-  color: #67474a;
+  color: #405D73;
+  transition: color 0.3s ease;
 }
 
-.topbar nav a:hover {
-  color: var(--rose);
+.topbar nav a:hover,
+.invitation .topbar nav a:hover {
+  color: #A18B68;
 }
 
 .section-wrap {
@@ -1313,18 +1362,21 @@ section > .eyebrow,
 
 /* COUPLE PORTRAIT */
 
-.couple-portrait {
+/* Couple portrait – rounded corners */
+#couple .couple-portrait {
   max-width: 760px;
   margin: 35px auto 42px;
   overflow: hidden;
+  border-radius: 24px !important;
 }
 
-.couple-portrait img {
+#couple .couple-portrait img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: contain;
+  border-radius: 24px !important;
 }
 
 /* FAMILY DETAILS */
@@ -1443,19 +1495,30 @@ body {
   isolation: isolate;
 }
 
+/* =========================================
+   FULL-WIDTH DUSTY BLUE BACKGROUND
+========================================= */
+
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: #E5EDF0;
+}
+
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #260006;
-  background-image: url("/assets/whitebg.jpeg");
-  background-size: auto 100%;
-  background-position: center;
-  background-repeat: repeat-x;
+
+  background-image: url("/assets/blueBG.jpeg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
+/* Mobile background */
 @media (max-width: 768px) {
   body::before {
     background-size: 100% 100%;
@@ -1473,11 +1536,28 @@ body::before {
 }
 
 :root {
-  --text-heading: #641D2B;
-  --text-primary: #57232D;
-  --text-secondary: #783D48;
-  --text-accent: #A77B3F;
-  --text-gold: #B89558;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #40596B;
+  background: #F2F4F3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Dusty Blue Wedding Palette */
+  --wine: #405D73;
+  --rose: #91AAB5;
+  --gold: #A18B68;
+  --cream: #F2F4F3;
+  --ink: #354F63;
+  --muted: #718795;
+  --line: rgba(64, 93, 115, 0.20);
+
+  --blue-dark: #304F68;
+  --blue-medium: #526F83;
+  --blue-light: #A9C0CC;
+  --sage: #9BAFA7;
+  --soft-white: #F7F8F6;
+  --text-accent: #718DA1;
 }
 
 /* General invitation typography */
