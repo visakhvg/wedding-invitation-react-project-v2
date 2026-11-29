@@ -72,7 +72,7 @@ export const invitation = {
   ],
   events: [
      {
-      name: "Pre Wedding Reception",
+      name: "Bride Side Reception",
       place: "Al Saj Gravity Hall",
       address: "Al Saj International Convention Centre, Kazhakootam, Thiruvananthapuram",
       date: "Wednesday, 30th December 2026",
@@ -92,6 +92,16 @@ export const invitation = {
       time: "12:00 pm – 12:23 pm",
       note: "Reception · 11:00 am",
       mapLink: "https://www.google.com/maps/place/RDR+Convention+Centre/@8.5036568,76.9660759,17z/data=!3m1!4b1!4m6!3m5!1s0x3b05ba4a6959e6c9:0xcb867b71b24e2b48!8m2!3d8.5036515!4d76.9686508!16s%2Fg%2F1tn4wlr4?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
+      mapEmbedUrl: "",
+    },
+    {
+      name: "Groom Side Reception",
+      place: "Ramya Kalyanamandapam",
+      address: "Pallichal, Thiruvananthapuram",
+      date: "Friday, 1st January 2027",
+      time: "5 pm to 8:30 pm",
+      note: "",
+      mapLink: "https://www.google.com/maps/place/Ramya+Kalyanamandapam/@8.4355268,77.0238181,17z/data=!3m1!4b1!4m6!3m5!1s0x3b05afe43f440bfb:0xb1e35adff1c8ef3c!8m2!3d8.4355215!4d77.026393!16s%2Fg%2F11xbrq6tm?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
       mapEmbedUrl: "",
     },
    ],

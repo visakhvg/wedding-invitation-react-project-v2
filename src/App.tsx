@@ -39,7 +39,7 @@ export default function App() {
   const [opened, setOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
 
-  const names = `${invitation.groom.name} & ${invitation.bride.name}`;
+  const names = `${invitation.bride.name} & ${invitation.groom.name}`;
 
   const [audio] = useState(() =>
     typeof Audio === "undefined" ? null : new Audio(invitation.music.file),
@@ -145,7 +145,7 @@ export default function App() {
 
           <div className="couple-portrait">
             <img
-              src="/assets/engsit.JPG"
+              src="/assets/beachPic.jpeg"
               alt="Visakh and Aiswarya"
               loading="lazy"
             />
