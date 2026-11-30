@@ -29,7 +29,8 @@ export const invitation = {
     "Join us as we begin our happily ever after.",  
   weddingDateTime: "2026-12-31T10:30:00+05:30",
   weddingDateLabel: "Thursday, 31st December 2026",
-  closingLine: "With love,  Aiswarya & Visakh",
+  closingLine: "With love",
+  closingLineName: "Aiswarya & Visakh",
   families: [
     {
       title: "The Groom's family",
@@ -72,9 +73,9 @@ export const invitation = {
   ],
   events: [
      {
-      name: "Bride Side Reception",
+      name: "Pre Wedding Reception",
       place: "Al Saj Gravity Hall",
-      address: "Al Saj International Convention Centre, Kazhakootam, Thiruvananthapuram",
+      address: "Kazhakootam, Thiruvananthapuram",
       date: "Wednesday, 30th December 2026",
       time: "5:30 pm to 8:00 pm",
       note: "",
@@ -95,7 +96,7 @@ export const invitation = {
       mapEmbedUrl: "",
     },
     {
-      name: "Groom Side Reception",
+      name: "Post Wedding Reception",
       place: "Ramya Kalyanamandapam",
       address: "Pallichal, Thiruvananthapuram",
       date: "Friday, 1st January 2027",

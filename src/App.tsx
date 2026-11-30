@@ -211,11 +211,11 @@ export default function App() {
 
         <section className="soft-section" id="celebrations">
           <div className="section-wrap">
-            <p className="eyebrow">Join us in celebration</p>
+            <p className="eyebrow">Join us in</p>
             <h2 className="section-title">The Celebrations</h2>
 
             <p className="celebration-intro">
-              Two occasions, one beautiful beginning.
+              Many occasions, one beautiful beginning.
             </p>
 
             <div className="events-grid">
@@ -324,6 +324,7 @@ export default function App() {
           <p className="divider-flourish">❦</p>
           <p className="footer-quote">“{invitation.footer_quote}”</p>
           <p className="script-name">{invitation.closingLine}</p>
+          <p className="script-name">{invitation.closingLineName}</p>
           <p className="footer-date">{invitation.weddingDateLabel}</p>
         </footer>
 

@@ -1374,7 +1374,7 @@ section > .eyebrow,
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  /* aspect-ratio: 3 / 2; */
   object-fit: contain;
   border-radius: 24px !important;
 }
