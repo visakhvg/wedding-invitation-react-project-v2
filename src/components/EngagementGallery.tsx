@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 type EngagementPhoto = {
   readonly src: string;
   readonly caption: string;
+  readonly thumbnail?: string;
 };
 
 type Props = {
@@ -75,9 +76,10 @@ export default function EngagementGallery({ photos }: Props) {
             aria-label={`View ${photo.caption}`}
           >
             <img
-              src={photo.src}
+              src={photo.thumbnail ?? photo.src}
               alt={photo.caption}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading="lazy"
+              decoding="async"
             />
             <span className="gallery-caption">{photo.caption}</span>
           </button>
@@ -117,7 +119,7 @@ export default function EngagementGallery({ photos }: Props) {
             )}
 
             <figure onClick={(event) => event.stopPropagation()}>
-              <img src={photos[selected].src} alt={photos[selected].caption} />
+              <img src={photos[selected].src} alt={photos[selected].caption} decoding="async" />
 
               <figcaption>{photos[selected].caption}</figcaption>
 

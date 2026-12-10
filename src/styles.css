@@ -1,3 +1,30 @@
+/* Mobile viewport guard: prevent page-level horizontal scrolling while
+   preserving the intentional swipe carousel inside #story. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.invitation,
+.section-wrap,
+.soft-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#story .story-grid {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 
 * {
   box-sizing: border-box;
@@ -28,7 +55,7 @@ body::before {
   pointer-events: none;
 
   background-color: #E5EDF0;
-  background-image: url("/assets/blueBG.jpeg");
+  background-image: url("/assets/blueBG.webp");
   background-size: auto 100%;
   background-position: center;
   background-repeat: repeat-x;
@@ -1512,7 +1539,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
 
-  background-image: url("/assets/blueBG.jpeg");
+  background-image: url("/assets/blueBG.webp");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;

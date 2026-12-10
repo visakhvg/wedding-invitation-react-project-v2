@@ -41,9 +41,16 @@ export default function App() {
 
   const names = `${invitation.bride.name} & ${invitation.groom.name}`;
 
-  const [audio] = useState(() =>
-    typeof Audio === "undefined" ? null : new Audio(invitation.music.file),
-  );
+  const [audio] = useState(() => {
+    if (typeof Audio === "undefined") return null;
+    const player = new Audio();
+    player.preload = "none";
+    return player;
+  });
+
+  function prepareAudio() {
+    if (audio && !audio.src) audio.src = invitation.music.file;
+  }
 
   useEffect(() => {
     if (audio) audio.loop = true;
@@ -61,6 +68,7 @@ export default function App() {
       setMusicOn(false);
     } else {
       try {
+        prepareAudio();
         await audio.play();
         setMusicOn(true);
       } catch {
@@ -73,6 +81,7 @@ export default function App() {
     if (!audio || musicOn) return;
 
     try {
+      prepareAudio();
       await audio.play();
       setMusicOn(true);
     } catch {
@@ -90,7 +99,6 @@ export default function App() {
           envelopeTagline={invitation.envelopeTagline}
           onOpen={() => {
             setOpened(true);
-            toggleMusic();
           }}
           onStart={startMusic}
         />
@@ -145,9 +153,10 @@ export default function App() {
 
           <div className="couple-portrait">
             <img
-              src="/assets/beachPic.jpeg"
+              src="/assets/beachPic.webp"
               alt="Visakh and Aiswarya"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -185,7 +194,7 @@ export default function App() {
           <div className="story-grid">
             {invitation.story.map((chapter, index) => (
               <article className="story-card" key={chapter.title}>
-                <img src={chapter.photo} alt={chapter.title} loading="lazy" />
+                <img src={chapter.photo} alt={chapter.title} loading="lazy" decoding="async" />
 
                 <div className="story-copy">
                   <span>{chapter.date}</span>
